@@ -263,9 +263,9 @@ section{padding:56px 0}
       <p class="intro">You don't need to be famous. You don't need to have everything figured out. You don't even need to have a business. You just need a story.</p>
       <p class="intro">Tell me a little about your journey below. I'll be in touch.</p>
     </div>
-    <form id="storyForm" name="share-your-story" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="share-your-story">
-      <p class="hide"><label>Leave this empty <input id="bot" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <form id="storyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="hidden" name="_subject" value="New story from storieswithsusy.com">
+      <p class="hide"><label>Leave this empty <input id="bot" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
       <div><label for="fname">Full name</label><input id="fname" name="name" autocomplete="name" required></div>
       <div><label for="fphone">Phone number</label><input id="fphone" name="phone" type="tel" autocomplete="tel"></div>
       <div><label for="femail">Email address</label><input id="femail" name="email" type="email" autocomplete="email" required></div>
@@ -295,7 +295,8 @@ section{padding:56px 0}
   const yr = document.getElementById('yr');
   yr.textContent = new Date().getFullYear();
   const f = document.getElementById('storyForm'), err = document.getElementById('ferr');
-  const live = /storieswith(susy|suzy)|netlify\.app/.test(location.hostname);
+  const ready = !/YOUR_FORM_ID/.test(f.action);
+  const live = /storieswith(susy|suzy)|vercel\.app/.test(location.hostname);
   const done = () => {
     f.reset();
     f.innerHTML = '<div class="thanks"><h3>Thank you for sharing a little about your journey!</h3><p>I\'ll be in touch. I can\'t wait to hear more.</p><p><strong>Susy</strong></p></div>';
@@ -305,8 +306,8 @@ section{padding:56px 0}
     e.preventDefault();
     err.hidden = true;
     if (!live) { done(); return; }
-    const body = new URLSearchParams(new FormData(f)).toString();
-    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body})
+    if (!ready) { err.hidden = false; return; }
+    fetch(f.action, {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(f)})
       .then(r => { if (!r.ok) throw 0; done(); })
       .catch(() => { err.hidden = false; });
   });

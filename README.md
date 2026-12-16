@@ -7,4 +7,4 @@ Coming-soon site for storieswithsusy.com. International Good News Reporting.
 
 No build step. Any static host serves it as is.
 
-The "Share your story" form uses Netlify Forms. It works when the site is hosted on Netlify (connect this repo, then turn on form detection and add an email under Forms > Form notifications). On another host, the form needs a different backend, such as Formspree.
+The "Share your story" form uses Formspree. Put your Formspree form ID in place of YOUR_FORM_ID in the form tag of index.html. Submissions are emailed to you by Formspree.
