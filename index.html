@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://storieswithsusy.com/">
 <meta name="theme-color" content="#101D35">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='14' width='60' height='36' rx='7' fill='%23C93636' stroke='%23D5A747' stroke-width='3'/%3E%3Ctext x='32' y='39' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='13' fill='%23fff' text-anchor='middle'%3EEVIDENCE%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='%23101D35'/%3E%3Crect x='7' y='7' width='50' height='50' rx='6' fill='%23C93636'/%3E%3Crect x='11' y='11' width='42' height='42' rx='3' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Impact,Arial,sans-serif' font-weight='900' font-size='38' fill='%23fff' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -145,8 +145,9 @@ form{background:#fff;color:#292D33;border-radius:8px;padding:28px;border-top:6px
 form .full{grid-column:1/-1}
 label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 label small{font-weight:400;color:#6b7078}
-input,textarea{width:100%;font:16px/1.4 "DM Sans",system-ui,sans-serif;padding:12px 14px;border:1.5px solid #cfd1cc;border-radius:4px;background:#FAF9F5;color:#292D33}
-input:focus,textarea:focus{border-color:var(--navy);outline:3px solid rgba(213,167,71,.5);outline-offset:0}
+input,textarea,select{width:100%;min-height:48px;font:16px/1.4 "DM Sans",system-ui,sans-serif;padding:12px 14px;border:1.5px solid #cfd1cc;border-radius:4px;background:#FAF9F5;color:#292D33}
+select{appearance:none;cursor:pointer;background:#FAF9F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23101D35' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/12px}
+input:focus,textarea:focus,select:focus{border-color:var(--navy);outline:3px solid rgba(213,167,71,.5);outline-offset:0}
 textarea{min-height:130px;resize:vertical}
 form .btn{width:100%;font-size:22px}
 .hide{position:absolute;left:-9999px}
@@ -159,6 +160,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 footer .wm strong{font-size:26px;color:#fff}
 footer .wm small{font-size:15px}
 footer p{margin:0}
+footer a{color:var(--gold)}
+footer .wm{color:inherit}
 
 @media(max-width:900px){
 .hero .wrap,.share .wrap{grid-template-columns:minmax(0,1fr)}
@@ -295,7 +298,15 @@ section{padding:56px 0}
       <div><label for="fphone">Phone number</label><input id="fphone" name="phone" type="tel" autocomplete="tel"></div>
       <div><label for="femail">Email address</label><input id="femail" name="email" type="email" autocomplete="email" required></div>
       <div><label for="fcity">City</label><input id="fcity" name="city" autocomplete="address-level2"></div>
-      <div class="full"><label for="frole">Business or role <small>(optional)</small></label><input id="frole" name="business" autocomplete="organization"></div>
+      <div><label for="ftype">What kind of story?</label><select id="ftype" name="story_type" required>
+        <option value="">Choose one</option>
+        <option>Business story</option>
+        <option>Faith story</option>
+        <option>Overcoming story</option>
+        <option>Comeback story</option>
+        <option>Not sure yet</option>
+      </select></div>
+      <div><label for="frole">Business or role <small>(optional)</small></label><input id="frole" name="business" autocomplete="organization"></div>
       <div class="full"><label for="fstory">Tell me a little about your story</label><textarea id="fstory" name="story" required></textarea></div>
       <p class="err full" id="ferr" hidden>Sorry, that didn't go through. Please try again in a moment.</p>
       <div class="full"><button class="btn" type="submit">SUBMIT MY STORY</button></div>
@@ -311,7 +322,7 @@ section{padding:56px 0}
       <span><strong>STORIES</strong><small>WITH SUSY</small></span>
     </a>
     <p>International Good News Reporter. The world is full of stories. Let's share the good ones.</p>
-    <p>&copy; <span id="yr">2026</span> Stories with Susy</p>
+    <p>&copy; <span id="yr">2026</span> Stories with Susy<br>Powered by <a href="https://megamissionmedia.com" target="_blank" rel="noopener">MegaMissionMedia.com</a></p>
   </div>
 </footer>
 
