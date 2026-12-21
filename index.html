@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://storieswithsusy.com/">
 <meta name="theme-color" content="#101D35">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='14' width='60' height='36' rx='7' fill='%23C93636' stroke='%23D5A747' stroke-width='3'/%3E%3Ctext x='32' y='39' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='19' fill='%23fff' text-anchor='middle'%3EON AIR%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='14' width='60' height='36' rx='7' fill='%23C93636' stroke='%23D5A747' stroke-width='3'/%3E%3Ctext x='32' y='39' font-family='Arial Narrow,Arial,sans-serif' font-weight='700' font-size='13' fill='%23fff' text-anchor='middle'%3EEVIDENCE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -73,7 +73,10 @@ background:radial-gradient(120% 70% at 50% 18%,#2a3f6b 0%,#14233f 55%,#0a1222 10
 .screen .top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
 .screen .top span:first-child{background:var(--red);padding:5px 8px;border-radius:2px}
 .screen .top span:last-child{color:var(--gold);padding:5px 0}
-.screen .mic{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:58%}
+.screen .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 30%}
+.screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(transparent,rgba(10,18,34,.9))}
+.screen .top,.screen .lt,.screen .rec,.screen .bug{z-index:1}
+.screen .top span:last-child{background:rgba(16,29,53,.8);padding:5px 8px!important;border-radius:2px}
 .screen .lt{position:absolute;left:0;right:0;bottom:12%;background:var(--navy);border-top:3px solid var(--gold);padding:12px 16px 14px}
 .screen .lt strong{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
 .screen .lt span{font-size:14px;color:#c9d0dc}
@@ -114,6 +117,23 @@ section{padding:72px 0}
 .steps h3{font-size:26px}
 .steps p{color:var(--muted);font-size:16px;margin:0}
 
+.past{padding:56px 0}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding:4px 4px 8px}
+.reel a{flex:0 0 min(78%,260px);scroll-snap-align:start;background:var(--navy);color:#fff;text-decoration:none;border-radius:6px;overflow:hidden;border-top:3px solid var(--gold);display:flex;flex-direction:column}
+.reel .play{aspect-ratio:16/9;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#14233f 0 14px,#101D35 14px 28px)}
+.reel .play{position:relative;overflow:hidden}
+.reel .play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .play span{position:relative;z-index:1;box-shadow:0 2px 10px rgba(0,0,0,.4);width:52px;height:52px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:20px;padding-left:4px}
+.reel strong{display:block;font:800 22px/1.05 "Barlow Condensed",sans-serif;padding:12px 14px 2px}
+.reel small{display:block;font-size:14px;color:#c9d0dc;padding:0 14px 14px}
+.reel small{padding-bottom:4px}
+.reel i{display:block;font-style:normal;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--gold);padding:6px 14px 14px;margin-top:auto;text-transform:uppercase}
+.reel .play em{position:absolute;top:10px;left:10px;z-index:1;font:700 14px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.06em;background:var(--gold);color:var(--navy);padding:5px 8px;border-radius:2px}
+.reel a.feat{box-shadow:0 0 0 3px var(--gold)}
+.reel a:hover strong{color:var(--gold)}
+.reelnav{display:flex;gap:8px;margin-top:12px}
+.reelnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.reelnav button:hover{border-color:var(--gold)}
 .share{background:var(--navy);color:#fff}
 .share .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
 .share h2{text-transform:uppercase}
@@ -181,7 +201,7 @@ section{padding:56px 0}
 <header>
   <div class="wrap">
     <a class="wm" href="#top" aria-label="Stories with Susy home">
-      <span class="onair" aria-hidden="true">ON AIR</span>
+      <span class="onair" aria-hidden="true">EVIDENCE</span>
       <span><strong>STORIES</strong><small>WITH SUSY</small></span>
     </a>
     <a class="btn" href="#share">TELL YOUR STORY</a>
@@ -201,16 +221,10 @@ section{padding:56px 0}
       </div>
       <p class="by">No pitching. No networking pressure. Just people, their stories, and what God is doing in their lives.</p>
     </div>
-    <div class="screen" role="img" aria-label="A vertical video frame with the Stories with Susy name banner, recording January 2027">
-      <div class="top"><span>GOOD NEWS</span><span>STORY #001</span></div>
-      <svg class="mic" viewBox="0 0 120 170" aria-hidden="true">
-        <rect x="38" y="8" width="44" height="80" rx="22" fill="#D5A747"/>
-        <g stroke="#101D35" stroke-width="3" opacity=".45"><line x1="46" y1="30" x2="74" y2="30"/><line x1="44" y1="42" x2="76" y2="42"/><line x1="44" y1="54" x2="76" y2="54"/><line x1="46" y1="66" x2="74" y2="66"/></g>
-        <path d="M24 62v8a36 36 0 0 0 72 0v-8" fill="none" stroke="#D5A747" stroke-width="7" stroke-linecap="round"/>
-        <line x1="60" y1="106" x2="60" y2="140" stroke="#D5A747" stroke-width="7"/>
-        <rect x="36" y="138" width="48" height="16" rx="4" fill="#C93636"/>
-      </svg>
-      <div class="lt"><strong>STORIES WITH SUSY</strong><span>The first story records January 2027</span></div>
+    <div class="screen" role="img" aria-label="Susy in her car, wearing a black cap, framed like a news broadcast with the Stories with Susy name banner">
+      <img class="pic" src="images/susy-hero.jpg" alt="" width="526" height="701">
+      <div class="top"><span>GOOD NEWS</span><span>ON AIR SOON</span></div>
+      <div class="lt"><strong>STORIES WITH SUSY</strong><span>International Good News Reporter</span></div>
       <div class="rec">REC</div>
       <div class="bug">STORIES WITH SUSY</div>
     </div>
@@ -223,14 +237,14 @@ section{padding:56px 0}
     <h2>Coming up in the newsroom.</h2>
     <p class="intro">The first stories record in January 2027. Each one premieres at a watch party, where we watch together and the storyteller takes questions.</p>
     <div class="cards">
-      <article class="card">
-        <div class="ph"><span class="st">COMING UP</span><span class="no">STORY #001</span><img src="images/juan-valles-card.jpg" alt="Juan Valles smiling in a white cowboy hat" width="960" height="600" loading="lazy"></div>
-        <div class="lt"><strong>JUAN VALLES</strong><span>Vice President, Valles Brothers Industries</span></div>
-        <div class="meta">Recording January 2027. Premiere date to be announced.</div>
+      <article class="card open">
+        <div class="ph"><span class="st">COMING SOON</span><span class="no">STORY #001</span><em>?</em></div>
+        <div class="lt"><strong>COMING SOON</strong><span>Our first storyteller will be announced soon</span></div>
+        <div class="meta">Stay tuned.</div>
       </article>
       <article class="card open">
         <div class="ph"><span class="st">COMING SOON</span><span class="no">STORY #002</span><em>?</em></div>
-        <div class="lt"><strong>COMING SOON</strong><span>Our next storyteller will be announced soon</span></div>
+        <div class="lt"><strong>COMING SOON</strong><span>The next storyteller will be announced soon</span></div>
         <div class="meta">Stay tuned.</div>
       </article>
       <article class="card open">
@@ -252,6 +266,16 @@ section{padding:56px 0}
       <div><h3>We premiere</h3><p>Your story gets its moment at a Stories with Susy watch party.</p></div>
       <div><h3>Your own page</h3><p>A profile page with your video, your journey, and a link to your business or mission.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="past" id="past">
+  <div class="wrap">
+    <div class="kicker">PREVIOUSLY REPORTED</div>
+    <h2>Where it all started.</h2>
+    <p class="intro">Before Stories with Susy had a name, I was already out recording people's stories. Here are some of the earlier ones from Fort Worth, just as they first aired.</p>
+    <div class="reel scroll" id="reel"></div>
+    <div class="reelnav"><button type="button" id="prev" aria-label="Previous stories">&larr;</button><button type="button" id="next" aria-label="More stories">&rarr;</button></div>
   </div>
 </section>
 
@@ -282,7 +306,7 @@ section{padding:56px 0}
 <footer>
   <div class="wrap">
     <a class="wm" href="#top" aria-label="Stories with Susy, back to top">
-      <span class="onair" aria-hidden="true">ON AIR</span>
+      <span class="onair" aria-hidden="true">EVIDENCE</span>
       <span><strong>STORIES</strong><small>WITH SUSY</small></span>
     </a>
     <p>International Good News Reporter. The world is full of stories. Let's share the good ones.</p>
@@ -292,6 +316,25 @@ section{padding:56px 0}
 
 <script>
 {
+  const stories = [
+    // Earlier stories. id is the YouTube video id (the part after youtu.be/).
+    { name: 'Lena Killion', note: 'She took the power back from the funeral home', id: 'nANNiY8SsfE', featured: true },
+    { name: 'Latoya French', note: '"Moments": homeless and homebound', id: 'TL3rpHBGipg' },
+    { name: 'Jesse & Jeremy', note: 'Two men, sobriety, and a divine ride', id: '9A-4cmtnKVA' },
+    { name: 'Troy, Roman & Shannon', note: 'A band, a backseat, and God\'s glory', id: '4vHj8gaPcUI' },
+    { name: 'Carrie Carter', note: '25 years in tech, two layoffs, one mini bus', id: '7kancj2at4s' },
+    { name: 'Andrew', note: 'A rare, life-threatening diagnosis, then he heard God\'s voice', id: '-jm3WCRDue4' },
+    { name: 'Ashlan', note: 'Breast cancer survivor', id: 'aHWAQ1VfNJM' },
+    { name: 'Ms. June', note: 'Former addict', id: '1jxc6GcMXkg' },
+    { name: 'Michael', note: 'Caught between the world and God\'s whisper', id: 'xK47esFh044' },
+    { name: 'Susy Gordon', note: 'In pursuit of purpose: she left a $155K salary', id: '3yLCLKzeSNk' }
+  ];
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reel = document.getElementById('reel');
+  reel.innerHTML = stories.map(x => `<a href="https://youtu.be/${esc(x.id)}" target="_blank" rel="noopener"${x.featured ? ' class="feat"' : ''}><div class="play"><img src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">${x.featured ? '<em>FEATURED</em>' : ''}<span>&#9654;</span></div><strong>${esc(x.name)}</strong><small>${esc(x.note)}</small><i>Fort Worth, Texas</i></a>`).join('');
+  const step = d => reel.scrollBy({left: d * reel.clientWidth * .8, behavior: 'smooth'});
+  document.getElementById('prev').addEventListener('click', () => step(-1));
+  document.getElementById('next').addEventListener('click', () => step(1));
   const yr = document.getElementById('yr');
   yr.textContent = new Date().getFullYear();
   const f = document.getElementById('storyForm'), err = document.getElementById('ferr');
