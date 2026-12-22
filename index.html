@@ -158,6 +158,16 @@ select{appearance:none;cursor:pointer;background:#FAF9F5 url("data:image/svg+xml
 input:focus,textarea:focus,select:focus{border-color:var(--navy);outline:3px solid rgba(213,167,71,.5);outline-offset:0}
 textarea{min-height:130px;resize:vertical}
 form .btn{width:100%;font-size:22px}
+.pick{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.pick legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.pick label{flex:1 1 180px;margin:0;cursor:pointer}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;border:2px solid #cfd1cc;border-radius:4px;font:700 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#292D33;background:#FAF9F5}
+.pick input:checked+span{border-color:var(--navy);background:var(--navy);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.nomhead{margin:6px 0 0;font:800 22px/1 "Barlow Condensed",sans-serif;color:var(--navy);text-transform:uppercase;border-bottom:2px solid var(--gold);padding-bottom:6px}
+.you{display:none}
+form.nominating .you{display:inline}
 .hide{position:absolute;left:-9999px}
 .thanks{grid-column:1/-1;text-align:center;padding:24px 8px}
 .thanks h3{font-size:34px;color:var(--navy)}
@@ -298,15 +308,24 @@ section{padding:56px 0}
       <div class="label"><i>NOW BOOKING</i>SHARE YOUR STORY</div>
       <h2>Somebody needs to hear your story.</h2>
       <p class="intro">You don't need to be famous. You don't need to have everything figured out. You don't even need to have a business. You just need a story.</p>
-      <p class="intro">Tell me a little about your journey below. I'll be in touch.</p>
+      <p class="intro">Tell me a little about your journey below, or nominate someone whose story needs to be heard. I'll be in touch.</p>
       <a class="claim" href="merch.html"><img src="images/merch-ball-caps.jpg" alt="" width="120" height="90"><span><b>Claim your ball cap today.</b>Share your story and ask me about your EVIDENCE cap.</span></a>
     </div>
-    <form id="storyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <form id="storyForm" action="https://formspree.io/f/mgaypazy" method="POST">
       <input type="hidden" name="_subject" value="New story from storieswithsusy.com">
       <p class="hide"><label>Leave this empty <input id="bot" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
-      <div><label for="fname">Full name</label><input id="fname" name="name" autocomplete="name" required></div>
-      <div><label for="fphone">Phone number</label><input id="fphone" name="phone" type="tel" autocomplete="tel"></div>
-      <div><label for="femail">Email address</label><input id="femail" name="email" type="email" autocomplete="email" required></div>
+      <fieldset class="full pick"><legend>Whose story is it?</legend>
+        <label><input type="radio" id="kmine" name="submission" value="My own story" checked><span>My own story</span></label>
+        <label><input type="radio" id="kother" name="submission" value="Nominating someone else"><span>Someone else's story</span></label>
+      </fieldset>
+      <div class="full nom" hidden><p class="nomhead">Who are you nominating?</p></div>
+      <div class="nom" hidden><label for="nname">Their name</label><input id="nname" name="nominee_name"></div>
+      <div class="nom" hidden><label for="ncontact">Their phone or email <small>(optional)</small></label><input id="ncontact" name="nominee_contact"></div>
+      <div class="full nom" hidden><label for="nrel">How do you know them? <small>(optional)</small></label><input id="nrel" name="nominee_relationship"></div>
+      <div class="full nom" hidden><p class="nomhead">About you</p></div>
+      <div><label for="fname"><span class="you">Your </span>full name</label><input id="fname" name="name" autocomplete="name" required></div>
+      <div><label for="fphone"><span class="you">Your </span>phone number</label><input id="fphone" name="phone" type="tel" autocomplete="tel"></div>
+      <div><label for="femail"><span class="you">Your </span>email address</label><input id="femail" name="email" type="email" autocomplete="email" required></div>
       <div><label for="fcity">City</label><input id="fcity" name="city" autocomplete="address-level2"></div>
       <div><label for="ftype">What kind of story?</label><select id="ftype" name="story_type" required>
         <option value="">Choose one</option>
@@ -317,9 +336,9 @@ section{padding:56px 0}
         <option>Not sure yet</option>
       </select></div>
       <div><label for="frole">Business or role <small>(optional)</small></label><input id="frole" name="business" autocomplete="organization"></div>
-      <div class="full"><label for="fstory">Tell me a little about your story</label><textarea id="fstory" name="story" required></textarea></div>
+      <div class="full"><label for="fstory" id="lstory">Tell me a little about your story</label><textarea id="fstory" name="story" required></textarea></div>
       <p class="err full" id="ferr" hidden>Sorry, that didn't go through. Please try again in a moment.</p>
-      <div class="full"><button class="btn" type="submit">SUBMIT MY STORY</button></div>
+      <div class="full"><button class="btn" type="submit" id="fsubmit">SUBMIT MY STORY</button></div>
     </form>
   </div>
 </section>
@@ -361,10 +380,23 @@ section{padding:56px 0}
   yr.textContent = new Date().getFullYear();
   const f = document.getElementById('storyForm'), err = document.getElementById('ferr');
   const ready = !/YOUR_FORM_ID/.test(f.action);
+  const other = document.getElementById('kother'), subj = f.querySelector('[name=_subject]');
+  const setMode = () => {
+    const nom = other.checked;
+    f.classList.toggle('nominating', nom);
+    f.querySelectorAll('.nom').forEach(el => el.hidden = !nom);
+    document.getElementById('nname').required = nom;
+    document.getElementById('lstory').textContent = nom ? 'Tell me a little about their story' : 'Tell me a little about your story';
+    document.getElementById('fsubmit').textContent = nom ? 'SUBMIT THEIR STORY' : 'SUBMIT MY STORY';
+    subj.value = nom ? 'New nomination from storieswithsusy.com' : 'New story from storieswithsusy.com';
+  };
+  f.querySelectorAll('[name=submission]').forEach(r => r.addEventListener('change', setMode));
+  setMode();
   const live = /storieswith(susy|suzy)|vercel\.app/.test(location.hostname);
   const done = () => {
+    const nom = other.checked;
     f.reset();
-    f.innerHTML = '<div class="thanks"><h3>Thank you for sharing a little about your journey!</h3><p>I\'ll be in touch. I can\'t wait to hear more.</p><p><strong>Susy</strong></p></div>';
+    f.innerHTML = nom ? '<div class="thanks"><h3>Thank you for nominating someone!</h3><p>I\'ll reach out and hear their story. Thank you for helping share the good news.</p><p><strong>Susy</strong></p></div>' : '<div class="thanks"><h3>Thank you for sharing a little about your journey!</h3><p>I\'ll be in touch. I can\'t wait to hear more.</p><p><strong>Susy</strong></p></div>';
     f.scrollIntoView({block:'center'});
   };
   f.addEventListener('submit', e => {
