@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merch | Stories with Susy</title>
+<meta name="claude:search" content="The merch page of Stories with Susy: the EVIDENCE apparel collection, two statement hoodies and a ball cap, marked coming soon. Newsroom look in navy, gold and red with product photos on cards.">
+<meta name="description" content="The EVIDENCE collection: statement hoodies and ball caps. EVIDENCE on the front, your testimony on the back. Merch store coming soon.">
+<meta property="og:title" content="Merch | Stories with Susy">
+<meta property="og:description" content="EVIDENCE on the front. Your testimony on the back. Merch store coming soon.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://storieswithsusy.com/merch">
+<meta name="theme-color" content="#101D35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='10' fill='%23101D35'/%3E%3Crect x='7' y='7' width='50' height='50' rx='6' fill='%23C93636'/%3E%3Crect x='11' y='11' width='42' height='42' rx='3' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ctext x='32' y='47' font-family='Arial Black,Impact,Arial,sans-serif' font-weight='900' font-size='38' fill='%23fff' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#101D35;--gold:#D5A747;--red:#C93636;--soft:#E9E9E5;
+--bg:light-dark(#FAF9F5,#0a1324);--ink:light-dark(#292D33,#ECEAE3);--muted:light-dark(#5b6068,#aeb4bf);
+--card:light-dark(#ffffff,#132241);--line:light-dark(#E9E9E5,#24365c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.wm,.label,.btn,.tick b{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
+h2{font-size:clamp(32px,5vw,48px)}
+p{margin:0 0 1em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* ticker */
+.tick{background:#0a1222;color:#fff;display:flex;align-items:stretch;font-size:15px;overflow:hidden}
+.tick b{background:var(--red);padding:8px 14px;letter-spacing:.04em;font-size:16px;white-space:nowrap;flex:none;display:flex;align-items:center;gap:8px}
+.tick b::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+.tick .lane{overflow:hidden;flex:1;display:flex;align-items:center}
+.tick .run{display:flex;gap:48px;white-space:nowrap;padding-left:24px;animation:run 44s linear infinite}
+.tick .run{flex:none}.tick .run span{opacity:.92;flex:none}
+.tick .run span::before{content:"●";color:var(--gold);margin-right:12px;font-size:10px;vertical-align:2px}
+@keyframes run{to{transform:translateX(-50%)}}
+@keyframes blink{50%{opacity:.25}}
+
+/* header */
+header{background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;gap:22px}
+.nav>a:not(.btn){color:#fff;text-decoration:none;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:12px 0;border-bottom:2px solid transparent}
+.nav>a:not(.btn):hover,.nav>a[aria-current]{border-color:var(--gold)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.wm{display:flex;align-items:center;gap:12px;text-decoration:none}
+.onair{flex:none;display:inline-block;font:800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#fff;background:var(--red);border:2px solid #ff8a80;border-radius:5px;padding:7px 9px 6px;box-shadow:0 0 14px 2px rgba(201,54,54,.75),inset 0 0 6px rgba(255,255,255,.35);text-shadow:0 0 6px rgba(255,255,255,.8);animation:onair 2s ease-in-out infinite}
+@keyframes onair{0%,55%{opacity:1;box-shadow:0 0 14px 2px rgba(201,54,54,.75),inset 0 0 6px rgba(255,255,255,.35)}65%,85%{opacity:.35;box-shadow:none;text-shadow:none}100%{opacity:1}}
+.wm strong{display:block;font-size:32px;line-height:.9;letter-spacing:.02em}
+.wm small{display:block;font-size:17px;line-height:1;color:var(--gold);letter-spacing:.12em;margin-top:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:4px;font-size:20px;font-weight:700;letter-spacing:.03em;text-decoration:none;border:2px solid var(--gold);background:var(--gold);color:var(--navy);cursor:pointer}
+.btn:hover{background:#e3b95a}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:40px 0 72px;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:linear-gradient(90deg,var(--gold) 0 70%,var(--red) 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center}
+.label{display:inline-block;font-size:17px;font-weight:700;letter-spacing:.06em;color:var(--gold);margin-bottom:14px}
+.label i{font-style:normal;background:var(--red);color:#fff;padding:2px 8px;margin-right:8px;border-radius:2px}
+.hero h1{font-size:clamp(44px,6.4vw,76px);text-transform:uppercase}
+.hero .lede{font-size:20px;max-width:34em;color:#dfe3ea}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.by{margin-top:24px;font-size:15px;color:#aab3c2}
+
+/* broadcast frame */
+.screen{justify-self:center;width:min(100%,340px);aspect-ratio:9/16;border-radius:18px;position:relative;overflow:hidden;
+background:radial-gradient(120% 70% at 50% 18%,#2a3f6b 0%,#14233f 55%,#0a1222 100%);box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+.screen .top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
+.screen .top span:first-child{background:var(--red);padding:5px 8px;border-radius:2px}
+.screen .top span:last-child{color:var(--gold);padding:5px 0}
+.screen .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 30%}
+.screen .top,.screen .lt,.screen .rec,.screen .bug{z-index:1}
+.screen .top span:last-child{background:rgba(16,29,53,.8);padding:5px 8px!important;border-radius:2px}
+.screen{display:flex;flex-direction:column}
+.screen .shot{flex:1;position:relative;overflow:hidden}
+.screen .lt{position:relative;background:var(--navy);border-top:3px solid var(--gold);padding:12px 16px 14px}
+.screen .lt strong{display:block;font:800 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.screen .lt span{font-size:14px;color:#c9d0dc}
+.screen .bug{position:absolute;right:14px;bottom:3.5%;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.1em;color:rgba(255,255,255,.75)}
+.screen .rec{position:absolute;right:16px;top:14px;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;display:flex;align-items:center;gap:6px}
+.screen .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);animation:blink 1.4s infinite}
+
+/* sections */
+section{padding:72px 0}
+.kicker{font:700 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--red);margin-bottom:10px}
+.live{display:inline-flex;align-items:center;gap:7px;margin-left:12px;color:var(--ink);font-size:16px}
+.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.4s infinite}
+.intro{max-width:44em;color:var(--muted);font-size:18px}
+.qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:32px;background:var(--line);border:2px solid var(--line);border-radius:6px;overflow:hidden}
+.qs div{background:var(--card);padding:22px 20px}
+.qs b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--gold);margin-bottom:8px}
+.qs h3{font-size:24px;color:var(--ink)}
+.qs p{margin:0;color:var(--muted);font-size:15px}
+
+.lineup{background:light-dark(#f1efe8,#0e1a31)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.card{background:var(--card);border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(16,29,53,.08);display:flex;flex-direction:column}
+.card .ph{aspect-ratio:16/10;background:var(--navy);position:relative;display:grid;place-items:center}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 30%}
+.card .ph .st,.card .ph .no{z-index:1}
+.card .ph .no{background:rgba(16,29,53,.75);padding:5px 8px!important;border-radius:2px}
+.card .ph em{font:800 64px/1 "Barlow Condensed",sans-serif;font-style:normal;color:var(--gold)}
+.card .ph .st{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:5px 8px;border-radius:2px}
+.card .ph .no{position:absolute;top:12px;right:12px;color:#c9d0dc;font:700 14px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:5px 0}
+.card .lt{background:var(--navy);color:#fff;border-top:3px solid var(--gold);padding:12px 18px}
+.card .lt strong{display:block;font:800 26px/1.05 "Barlow Condensed",sans-serif}
+.card .lt span{font-size:14px;color:#c9d0dc}
+.card .meta{padding:14px 18px 18px;font-size:15px;color:var(--muted);flex:1}
+.card.open .ph{background:repeating-linear-gradient(135deg,#14233f 0 14px,#101D35 14px 28px)}
+.card.open .ph .st{background:var(--gold);color:var(--navy)}
+.card.open a{color:var(--ink);font-weight:700}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
+.steps div{border-top:4px solid var(--gold);padding-top:14px}
+.steps h3{font-size:26px}
+.steps p{color:var(--muted);font-size:16px;margin:0}
+
+.past{padding:56px 0}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding:4px 4px 8px}
+.reel a{flex:0 0 min(78%,260px);scroll-snap-align:start;background:var(--navy);color:#fff;text-decoration:none;border-radius:6px;overflow:hidden;border-top:3px solid var(--gold);display:flex;flex-direction:column}
+.reel .play{aspect-ratio:16/9;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#14233f 0 14px,#101D35 14px 28px)}
+.reel .play{position:relative;overflow:hidden}
+.reel .play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .play span{position:relative;z-index:1;box-shadow:0 2px 10px rgba(0,0,0,.4);width:52px;height:52px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:20px;padding-left:4px}
+.reel strong{display:block;font:800 22px/1.05 "Barlow Condensed",sans-serif;padding:12px 14px 2px}
+.reel small{display:block;font-size:14px;color:#c9d0dc;padding:0 14px 14px}
+.reel small{padding-bottom:4px}
+.reel i{display:block;font-style:normal;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--gold);padding:6px 14px 14px;margin-top:auto;text-transform:uppercase}
+.reel .play em{position:absolute;top:10px;left:10px;z-index:1;font:700 14px/1 "Barlow Condensed",sans-serif;font-style:normal;letter-spacing:.06em;background:var(--gold);color:var(--navy);padding:5px 8px;border-radius:2px}
+.reel a.feat{box-shadow:0 0 0 3px var(--gold)}
+.reel a:hover strong{color:var(--gold)}
+.reelnav{display:flex;gap:8px;margin-top:12px}
+.reelnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.reelnav button:hover{border-color:var(--gold)}
+.share{background:var(--navy);color:#fff}
+.share .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
+.share h2{text-transform:uppercase}
+.share .intro{color:#cfd5df}
+form{background:#fff;color:#292D33;border-radius:8px;padding:28px;border-top:6px solid var(--gold);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+form .full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+label small{font-weight:400;color:#6b7078}
+input,textarea,select{width:100%;min-height:48px;font:16px/1.4 "DM Sans",system-ui,sans-serif;padding:12px 14px;border:1.5px solid #cfd1cc;border-radius:4px;background:#FAF9F5;color:#292D33}
+select{appearance:none;cursor:pointer;background:#FAF9F5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23101D35' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center/12px}
+input:focus,textarea:focus,select:focus{border-color:var(--navy);outline:3px solid rgba(213,167,71,.5);outline-offset:0}
+textarea{min-height:130px;resize:vertical}
+form .btn{width:100%;font-size:22px}
+.hide{position:absolute;left:-9999px}
+.thanks{grid-column:1/-1;text-align:center;padding:24px 8px}
+.thanks h3{font-size:34px;color:var(--navy)}
+.err{color:var(--red);font-size:15px;margin:0}
+
+footer{background:#0a1222;color:#c9d0dc;padding:40px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .wm strong{font-size:26px;color:#fff}
+footer .wm small{font-size:15px}
+footer p{margin:0}
+footer a{color:var(--gold)}
+footer .wm{color:inherit}
+
+@media(max-width:900px){
+.hero .wrap,.share .wrap{grid-template-columns:minmax(0,1fr)}
+.screen{width:min(100%,280px)}
+.cards{grid-template-columns:minmax(0,1fr)}
+.qs,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+header .btn{display:none}
+.nav{gap:14px}.nav>a:not(.btn){font-size:17px}.wm strong{font-size:26px}.onair{font-size:14px;padding:6px 7px 5px}
+.qs,.steps{grid-template-columns:minmax(0,1fr)}
+form{grid-template-columns:minmax(0,1fr);padding:20px}
+section{padding:56px 0}
+.hero{padding-top:28px}
+.tick{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+.ahero{background:var(--navy);color:#fff;padding:40px 0 64px;position:relative}
+.ahero::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:linear-gradient(90deg,var(--gold) 0 70%,var(--red) 70%)}
+.ahero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center}
+.ahero h1{font-size:clamp(44px,6.4vw,76px);text-transform:uppercase}
+.ahero .lede{font-size:20px;color:#dfe3ea;max-width:32em}
+.ahero figure{margin:0;justify-self:center;width:min(100%,320px);border-radius:14px;overflow:hidden;border-top:4px solid var(--gold);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.ahero figure img{display:block;width:100%;height:auto}
+.ahero figcaption{background:#0a1222;padding:10px 14px;font:700 15px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--gold)}
+.story{max-width:760px;margin:0 auto;padding:0 20px}
+.story section{padding:56px 0 8px}
+.story h2{font-size:clamp(32px,4.6vw,44px)}
+.story p{font-size:18px;line-height:1.7}
+.date{background:var(--red);color:#fff;padding:56px 0;margin-top:48px;text-align:center}
+.date b{display:block;font:800 clamp(48px,9vw,96px)/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.date p{font-size:20px;max-width:34em;margin:14px auto 0}
+.promise{background:var(--navy);color:#fff;padding:64px 0;margin-top:56px}
+.promise .story p{color:#dfe3ea}
+.promise h2{text-transform:uppercase}
+.promise blockquote{margin:28px 0;padding:6px 0 6px 22px;border-left:5px solid var(--gold);font:700 clamp(26px,3.6vw,34px)/1.15 "Barlow Condensed",sans-serif;color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(max-width:900px){.ahero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.shop{padding:56px 0 72px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.item{background:var(--card);border-radius:6px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(16,29,53,.08);display:flex;flex-direction:column}
+.item img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center 20%}
+.item div{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+.item h3{font-size:28px;color:var(--ink)}
+.item p{color:var(--muted);font-size:16px}
+.item .tag{font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--red);margin-bottom:8px}
+.soonbtn{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;background:var(--navy);color:#fff;font:700 18px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em}
+.item a{color:var(--ink);font-weight:700}
+@media(max-width:900px){.items{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="tick" aria-label="Breaking good news">
+  <b>BREAKING GOOD NEWS</b>
+  <div class="lane"><div class="run" aria-hidden="true">
+    <span>Stories of overcoming</span>
+    <span>Stories of faith</span>
+    <span>Stories of comeback</span>
+    <span>Stories worth sharing</span>
+    <span>Stories of overcoming</span>
+    <span>Stories of faith</span>
+    <span>Stories of comeback</span>
+    <span>Stories worth sharing</span>
+    <span>Stories of overcoming</span>
+    <span>Stories of faith</span>
+    <span>Stories of comeback</span>
+    <span>Stories worth sharing</span>
+    <span>Stories of overcoming</span>
+    <span>Stories of faith</span>
+    <span>Stories of comeback</span>
+    <span>Stories worth sharing</span>
+  </div></div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="wm" href="index.html" aria-label="Stories with Susy home">
+      <span class="onair" aria-hidden="true">EVIDENCE</span>
+      <span><strong>STORIES</strong><small>WITH SUSY</small></span>
+    </a>
+    <nav class="nav"><a href="about.html">About Susy</a><a href="merch.html" aria-current="page">Merch</a><a class="btn" href="index.html#share">TELL YOUR STORY</a></nav>
+  </div>
+</header>
+
+<main>
+<div class="ahero">
+  <div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+    <div>
+      <div class="label"><i>COMING SOON</i>THE EVIDENCE COLLECTION</div>
+      <h1>Merch store coming soon.</h1>
+      <p class="lede">EVIDENCE on the front. Your testimony on the back.</p>
+    </div>
+  </div>
+</div>
+<section class="shop">
+  <div class="wrap">
+    <div class="items">
+      <article class="item"><img src="images/merch-black-hoodie.jpg" alt="Black EVIDENCE hoodie, front and back, with I Walked Out of the Grave Too on the back" loading="lazy"><div><span class="tag">STATEMENT HOODIE</span><h3>"I Walked Out of the Grave Too"</h3><p>Black hoodie, white print on back.</p><span class="soonbtn">COMING SOON</span></div></article>
+      <article class="item"><img src="images/merch-white-hoodie.jpg" alt="White EVIDENCE hoodie, front and back, with The One He Left the 99 For on the back" loading="lazy"><div><span class="tag">STATEMENT HOODIE</span><h3>"The One He Left the 99 For"</h3><p>White hoodie, black and red print on back.</p><span class="soonbtn">COMING SOON</span></div></article>
+      <article class="item"><img src="images/merch-ball-caps.jpg" alt="Black and white EVIDENCE ball caps" loading="lazy"><div><span class="tag">BALL CAP</span><h3>EVIDENCE Ball Cap</h3><p>Black or white, red stamp. <a href="index.html#share">Claim your ball cap today.</a></p><span class="soonbtn">COMING SOON</span></div></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="wm" href="index.html" aria-label="Stories with Susy, back to top">
+      <span class="onair" aria-hidden="true">EVIDENCE</span>
+      <span><strong>STORIES</strong><small>WITH SUSY</small></span>
+    </a>
+    <p>International Good News Reporter. The world is full of stories. Let's share the good ones.</p>
+    <p>&copy; <span id="yr">2026</span> Stories with Susy<br>Powered by <a href="https://megamissionmedia.com" target="_blank" rel="noopener">MegaMissionMedia.com</a></p>
+  </div>
+</footer>
+
+<script>
+{ document.getElementById('yr').textContent = new Date().getFullYear(); }
+</script>
+</body>
+</html>

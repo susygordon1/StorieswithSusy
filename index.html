@@ -140,6 +140,11 @@ section{padding:72px 0}
 .reelnav{display:flex;gap:8px;margin-top:12px}
 .reelnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 .reelnav button:hover{border-color:var(--gold)}
+.claim{display:flex;align-items:center;gap:16px;margin-top:8px;padding:12px;border:2px solid var(--gold);border-radius:8px;color:#fff;text-decoration:none;max-width:30em}
+.claim img{width:96px;height:72px;object-fit:cover;border-radius:4px;flex:none}
+.claim b{display:block;font:800 26px/1.05 "Barlow Condensed",sans-serif;color:var(--gold);text-transform:uppercase}
+.claim span{font-size:15px;color:#cfd5df}
+.claim:hover{background:rgba(213,167,71,.08)}
 .share{background:var(--navy);color:#fff}
 .share .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:start}
 .share h2{text-transform:uppercase}
@@ -174,6 +179,7 @@ footer .wm{color:inherit}
 }
 @media(max-width:560px){
 header .btn{display:none}
+.nav{gap:14px}.nav>a:not(.btn){font-size:17px}.wm strong{font-size:26px}.onair{font-size:14px;padding:6px 7px 5px}
 .qs,.steps{grid-template-columns:minmax(0,1fr)}
 form{grid-template-columns:minmax(0,1fr);padding:20px}
 section{padding:56px 0}
@@ -213,7 +219,7 @@ section{padding:56px 0}
       <span class="onair" aria-hidden="true">EVIDENCE</span>
       <span><strong>STORIES</strong><small>WITH SUSY</small></span>
     </a>
-    <nav class="nav"><a href="about.html">About Susy</a><a class="btn" href="#share">TELL YOUR STORY</a></nav>
+    <nav class="nav"><a href="about.html">About Susy</a><a href="merch.html">Merch</a><a class="btn" href="#share">TELL YOUR STORY</a></nav>
   </div>
 </header>
 
@@ -293,6 +299,7 @@ section{padding:56px 0}
       <h2>Somebody needs to hear your story.</h2>
       <p class="intro">You don't need to be famous. You don't need to have everything figured out. You don't even need to have a business. You just need a story.</p>
       <p class="intro">Tell me a little about your journey below. I'll be in touch.</p>
+      <a class="claim" href="merch.html"><img src="images/merch-ball-caps.jpg" alt="" width="120" height="90"><span><b>Claim your ball cap today.</b>Share your story and ask me about your EVIDENCE cap.</span></a>
     </div>
     <form id="storyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
       <input type="hidden" name="_subject" value="New story from storieswithsusy.com">
