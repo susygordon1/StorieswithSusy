@@ -44,6 +44,9 @@ a{color:inherit}
 
 /* header */
 header{background:var(--navy);color:#fff}
+.nav{display:flex;align-items:center;gap:22px}
+.nav>a:not(.btn){color:#fff;text-decoration:none;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:12px 0;border-bottom:2px solid transparent}
+.nav>a:not(.btn):hover,.nav>a[aria-current]{border-color:var(--gold)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
 .wm{display:flex;align-items:center;gap:12px;text-decoration:none}
 .onair{flex:none;display:inline-block;font:800 17px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;color:#fff;background:var(--red);border:2px solid #ff8a80;border-radius:5px;padding:7px 9px 6px;box-shadow:0 0 14px 2px rgba(201,54,54,.75),inset 0 0 6px rgba(255,255,255,.35);text-shadow:0 0 6px rgba(255,255,255,.8);animation:onair 2s ease-in-out infinite}
@@ -210,7 +213,7 @@ section{padding:56px 0}
       <span class="onair" aria-hidden="true">EVIDENCE</span>
       <span><strong>STORIES</strong><small>WITH SUSY</small></span>
     </a>
-    <a class="btn" href="#share">TELL YOUR STORY</a>
+    <nav class="nav"><a href="about.html">About Susy</a><a class="btn" href="#share">TELL YOUR STORY</a></nav>
   </div>
 </header>
 
@@ -242,14 +245,14 @@ section{padding:56px 0}
     <p class="intro">The first stories record in January 2027. Each one premieres at a watch party, where we watch together and the storyteller takes questions.</p>
     <div class="cards">
       <article class="card">
-        <div class="ph"><span class="st">COMING UP</span><span class="no">STORY #001</span><img src="images/steve-glasker-card.jpg" alt="Steve Glasker smiling, in a black and white portrait" width="960" height="600" loading="lazy"></div>
+        <div class="ph"><span class="st">COMING UP</span><span class="no">STORY #001</span><img src="images/juan-valles-card.jpg" alt="Juan Valles smiling in a white cowboy hat" width="960" height="600" loading="lazy"></div>
+        <div class="lt"><strong>JUAN VALLES</strong><span>Vice President, Valles Brothers Industries</span></div>
+        <div class="meta">Recording January 2027. Premiere date to be announced.</div>
+      </article>
+      <article class="card">
+        <div class="ph"><span class="st">COMING UP</span><span class="no">STORY #002</span><img src="images/steve-glasker-card.jpg" alt="Steve Glasker smiling, in a black and white portrait" width="960" height="600" loading="lazy"></div>
         <div class="lt"><strong>STEVE GLASKER</strong><span>Financial services business owner</span></div>
         <div class="meta">He walked away from corporate America to launch his financial services business, and along the way discovered he had prostate cancer. With his faith, he overcame it, and now he's helping families.</div>
-      </article>
-      <article class="card open">
-        <div class="ph"><span class="st">COMING SOON</span><span class="no">STORY #002</span><em>?</em></div>
-        <div class="lt"><strong>COMING SOON</strong><span>The next storyteller will be announced soon</span></div>
-        <div class="meta">Stay tuned.</div>
       </article>
       <article class="card open">
         <div class="ph"><span class="st">COMING SOON</span><span class="no">STORY #003</span><em>?</em></div>
@@ -321,7 +324,7 @@ section{padding:56px 0}
       <span class="onair" aria-hidden="true">EVIDENCE</span>
       <span><strong>STORIES</strong><small>WITH SUSY</small></span>
     </a>
-    <p>International Good News Reporter. The world is full of stories. Let's share the good ones.</p>
+    <p>International Good News Reporter. The world is full of stories. Let's share the good ones. <a href="about.html">About Susy</a></p>
     <p>&copy; <span id="yr">2026</span> Stories with Susy<br>Powered by <a href="https://megamissionmedia.com" target="_blank" rel="noopener">MegaMissionMedia.com</a></p>
   </div>
 </footer>
